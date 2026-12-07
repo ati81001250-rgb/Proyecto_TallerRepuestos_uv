@@ -1,0 +1,4 @@
+/smartlibrary-api/vendor
+/smartlibrary-api/.env
+/smartlibrary-api/node_modules
+/smartlibrary-api/storage/*.key
