@@ -17,6 +17,15 @@ class AuthController extends Controller
 {
     private const ROL_USUARIO_ESTANDAR = 'Tecnico';
 
+    /**
+     * Registrar un nuevo técnico y emitir token JWT.
+     *
+     * Permite el autoregistro público de un técnico en el sistema asignando el rol estándar por defecto, encriptando la contraseña y devolviendo el token de acceso inmediato.
+     *
+     * @status 201
+     * @response 201 array{estado: string, mensaje: string, access_token: string, token_type: string, expires_in: int, tecnico: \App\Http\Resources\TecnicoResource}
+     * @response 500 array{estado: string, mensaje: string}
+     */
     public function register(Request $request): JsonResponse
     {
         // 1. Validamos únicamente los campos propios de la tabla 'tecnicos' (sin rol ni es_activo)
@@ -73,6 +82,15 @@ class AuthController extends Controller
         }
     }
 
+
+    /**
+     * Iniciar sesión y obtener token JWT.
+     *
+     * Autentica a un técnico activo mediante su correo y clave, devolviendo el token Bearer junto con su perfil y permisos asignados.
+     *
+     * @response 200 array{estado: string, access_token: string, token_type: string, expires_in: int, tecnico: \App\Http\Resources\TecnicoResource, permisos: string[]}
+     * @response 401 array{estado: string, mensaje: string}
+     */
     public function login(Request $request): JsonResponse
     {
         $request->validate([
@@ -133,8 +151,12 @@ class AuthController extends Controller
     }
 
     /**
-     * Devuelve el perfil completo del Técnico dueño del Token enviado
-     * Ruta: GET /api/v1/auth/me (Protegida por middleware auth:api)
+     * Obtener perfil del técnico autenticado.
+     *
+     * Devuelve los datos actualizados del técnico dueño del token JWT enviado en la cabecera Authorization.
+     *
+     * @response 200 array{estado: string, tecnico: \App\Http\Resources\TecnicoResource}
+     * @response 401 array{estado: string, mensaje: string}
      */
     public function me(): JsonResponse
     {
@@ -148,8 +170,12 @@ class AuthController extends Controller
     }
 
     /**
-     * Cierra la sesión actual revocando el Token en la Lista Negra (Blacklist)
-     * Ruta: POST /api/v1/auth/logout (Protegida por middleware auth:api)
+     * Cerrar sesión e invalidar token JWT.
+     *
+     * Revoca el token Bearer actual agregándolo a la lista negra para impedir futuras peticiones con esa credencial.
+     *
+     * @response 200 array{estado: string, mensaje: string}
+     * @response 401 array{estado: string, mensaje: string}
      */
     public function logout(): JsonResponse
     {

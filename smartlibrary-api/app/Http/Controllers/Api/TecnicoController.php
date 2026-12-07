@@ -15,15 +15,22 @@ use Symfony\Component\HttpFoundation\Response;
 
 class TecnicoController extends Controller
 {
+    /**
+     * Listar técnicos registrados.
+     *
+     * Obtiene el listado de técnicos del taller con soporte de búsqueda por nombre, apellido, especialidad, correo o ID y control de límite.
+     *
+     * @response array{estado: string, total: int, datos: \App\Http\Resources\TecnicoResource[]}
+     */
     public function index(Request $request): JsonResponse
     {
         $query = Tecnico::query();
 
         if ($request->filled('search')) {
-            $criterio = trim((string)$request->input('search'));
+            $criterio = trim((string) $request->input('search'));
 
             $query->where(function ($subQuery) use ($criterio) {
-                $subQuery->where('nombre', 'LIKE', "\%{$criterio}%")
+                $subQuery->where('nombre', 'LIKE', "%{$criterio}%")
                          ->orWhere('apellido', 'LIKE', "%{$criterio}%")
                          ->orWhere('especialidad', 'LIKE', "%{$criterio}%")
                          ->orWhere('correo', 'LIKE', "%{$criterio}%")
@@ -31,9 +38,9 @@ class TecnicoController extends Controller
             });
         }
 
-        $limit = max(1, min((int)$request->integer('limit', 20), 100));
+        $limit = max(1, min((int) $request->integer('limit', 20), 100));
 
-        $tecnicos =$query->orderBy('id', 'desc')
+        $tecnicos = $query->orderBy('id', 'desc')
                           ->take($limit)
                           ->get();
 
@@ -44,6 +51,14 @@ class TecnicoController extends Controller
         ], Response::HTTP_OK);
     }
 
+    /**
+     * Mostrar un técnico específico.
+     *
+     * Obtiene y devuelve los detalles de un técnico registrado mediante su identificador.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: \App\Http\Resources\TecnicoResource}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
     public function show(string $id): JsonResponse
     {
         $tecnico = Tecnico::find($id);
@@ -63,9 +78,17 @@ class TecnicoController extends Controller
         ], 200);
     }
 
+    /**
+     * Registrar un nuevo técnico.
+     *
+     * Crea un registro en la tabla tecnicos validando unicidad de correo, asignando rol y encriptando la contraseña.
+     *
+     * @status 201
+     * @response array{estado: string, mensaje: string, datos: \App\Http\Resources\TecnicoResource}
+     */
     public function store(Request $request): JsonResponse
     {
-        $validados =$request->validate([
+        $validados = $request->validate([
             'nombre'       => ['required', 'string', 'max:50'],
             'apellido'     => ['required', 'string', 'max:50'],
             'especialidad' => ['nullable', 'string', 'max:80'],
@@ -82,7 +105,7 @@ class TecnicoController extends Controller
         ]);
 
         $validados['password']  = Hash::make($validados['password']);
-        $validados['es_activo'] =$validados['es_activo'] ?? true;
+        $validados['es_activo'] = $validados['es_activo'] ?? true;
 
         $tecnico = Tecnico::create($validados);
 
@@ -93,7 +116,15 @@ class TecnicoController extends Controller
         ], 201);
     }
 
-    public function update(Request $request, string$id): JsonResponse
+    /**
+     * Actualizar un técnico existente.
+     *
+     * Modifica los datos de un técnico específico ignorando la colisión de su propio correo y devuelve el registro actualizado.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: \App\Http\Resources\TecnicoResource}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
+    public function update(Request $request, string $id): JsonResponse
     {
         $tecnico = Tecnico::find($id);
 
@@ -105,7 +136,7 @@ class TecnicoController extends Controller
             ], 404);
         }
 
-        $validados =$request->validate([
+        $validados = $request->validate([
             'nombre'       => ['required', 'string', 'max:50'],
             'apellido'     => ['required', 'string', 'max:50'],
             'especialidad' => ['nullable', 'string', 'max:80'],
@@ -139,6 +170,14 @@ class TecnicoController extends Controller
         ], 200);
     }
 
+    /**
+     * Eliminar un técnico.
+     *
+     * Elimina de forma física un técnico del sistema mediante su identificador.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: null}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
     public function destroy(string $id): JsonResponse
     {
         $tecnico = Tecnico::find($id);

@@ -14,6 +14,14 @@ use Symfony\Component\HttpFoundation\Response;
 
 class ReparacionController extends Controller
 {
+
+    /**
+     * Listar registros de [Entidad].
+     *
+     * Obtiene el listado de [entidad] registrados con soporte de búsqueda y límite de resultados.
+     *
+     * @response array{estado: string, total: int, datos: \App\Http\Resources\[Entidad]Resource[]}
+     */
     public function index(Request $request): JsonResponse
     {
         $query = Reparacion::with(['equipo', 'tecnico']);
@@ -41,6 +49,15 @@ class ReparacionController extends Controller
         ], Response::HTTP_OK);
     }
 
+
+    /**
+     * Mostrar un registro específico de [Entidad].
+     *
+     * Obtiene y devuelve los detalles de un registro mediante su identificador.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: \App\Http\Resources\[Entidad]Resource}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
     public function show(string $id): JsonResponse
     {
         $reparacion = Reparacion::with(['equipo', 'tecnico'])->find($id);
@@ -60,6 +77,15 @@ class ReparacionController extends Controller
         ], 200);
     }
 
+
+    /**
+     * Registrar un nuevo elemento en [Entidad].
+     *
+     * Valida los datos de entrada, crea el registro en la base de datos y devuelve el recurso formateado.
+     *
+     * @status 201
+     * @response array{estado: string, mensaje: string, datos: \App\Http\Resources\[Entidad]Resource}
+     */
     public function store(Request $request): JsonResponse
     {
         $validados = $request->validate([
@@ -86,6 +112,15 @@ class ReparacionController extends Controller
         ], 201);
     }
 
+
+    /**
+     * Actualizar un registro existente en [Entidad].
+     *
+     * Modifica los datos de un registro específico y devuelve la entidad actualizada.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: \App\Http\Resources\[Entidad]Resource}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
     public function update(Request $request, string $id): JsonResponse
     {
         $reparacion = Reparacion::find($id);
@@ -122,6 +157,15 @@ class ReparacionController extends Controller
         ], 200);
     }
 
+
+    /**
+     * Eliminar un registro de [Entidad].
+     *
+     * Elimina físicamente un registro del sistema mediante su identificador.
+     *
+     * @response 200 array{estado: string, mensaje: string, datos: null}
+     * @response 404 array{estado: string, mensaje: string, datos: null}
+     */
     public function destroy(string $id): JsonResponse
     {
         $reparacion = Reparacion::find($id);
