@@ -16,9 +16,9 @@ class RepuestosController extends Controller
 {
 
     /**
-     * Listar registros de [Entidad].
+     * Listar registros de repuestos.
      *
-     * Obtiene el listado de [entidad] registrados con soporte de búsqueda y límite de resultados.
+     * Obtiene el listado de repuestos registrados con soporte de búsqueda y límite de resultados.
      *
      * @response array{estado: string, total: int, datos: \App\Http\Resources\[Entidad]Resource[]}
      */
@@ -51,7 +51,7 @@ class RepuestosController extends Controller
 
 
     /**
-     * Mostrar un registro específico de [Entidad].
+     * Mostrar un registro específico de repuestos.
      *
      * Obtiene y devuelve los detalles de un registro mediante su identificador.
      *
@@ -79,7 +79,7 @@ class RepuestosController extends Controller
 
 
     /**
-     * Registrar un nuevo elemento en [Entidad].
+     * Registrar un nuevo elemento en repuestos.
      *
      * Valida los datos de entrada, crea el registro en la base de datos y devuelve el recurso formateado.
      *
@@ -111,7 +111,7 @@ class RepuestosController extends Controller
 
 
     /**
-     * Actualizar un registro existente en [Entidad].
+     * Actualizar un registro existente en repuestos.
      *
      * Modifica los datos de un registro específico y devuelve la entidad actualizada.
      *
@@ -155,7 +155,7 @@ class RepuestosController extends Controller
 
 
     /**
-     * Eliminar un registro de [Entidad].
+     * Eliminar un registro de repuestos.
      *
      * Elimina físicamente un registro del sistema mediante su identificador.
      *

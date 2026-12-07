@@ -15,9 +15,9 @@ use Symfony\Component\HttpFoundation\Response;
 class EquipoController extends Controller
 {
     /**
-    * Listar registros de [Entidad].
+    * Listar registros de equipo.
      *
-     * Obtiene el listado de [entidad] registrados con soporte de búsqueda y límite de resultados.
+     * Obtiene el listado de equipo registrados con soporte de búsqueda y límite de resultados.
      *
      * @response array{estado: string, total: int, datos: \App\Http\Resources\[Entidad]Resource[]}
      */
@@ -52,7 +52,7 @@ class EquipoController extends Controller
 
 
     /**
-     * Mostrar un registro específico de [Entidad].
+     * Mostrar un registro específico de equipo.
      *
      * Obtiene y devuelve los detalles de un registro mediante su identificador.
      *
@@ -80,7 +80,7 @@ class EquipoController extends Controller
 
 
     /**
-     * Registrar un nuevo elemento en [Entidad].
+     * Registrar un nuevo elemento en equipo.
      *
      * Valida los datos de entrada, crea el registro en la base de datos y devuelve el recurso formateado.
      *
@@ -112,7 +112,7 @@ class EquipoController extends Controller
 
 
     /**
-     * Actualizar un registro existente en [Entidad].
+     * Actualizar un registro existente en equipo.
      *
      * Modifica los datos de un registro específico y devuelve la entidad actualizada.
      *
@@ -159,7 +159,7 @@ class EquipoController extends Controller
 
 
     /**
-     * Eliminar un registro de [Entidad].
+     * Eliminar un registro de equipo.
      *
      * Elimina físicamente un registro del sistema mediante su identificador.
      *

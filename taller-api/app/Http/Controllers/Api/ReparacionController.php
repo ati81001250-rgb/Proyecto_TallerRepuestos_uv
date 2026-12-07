@@ -16,9 +16,9 @@ class ReparacionController extends Controller
 {
 
     /**
-     * Listar registros de [Entidad].
+     * Listar registros de reparacion.
      *
-     * Obtiene el listado de [entidad] registrados con soporte de búsqueda y límite de resultados.
+     * Obtiene el listado de reparacion registrados con soporte de búsqueda y límite de resultados.
      *
      * @response array{estado: string, total: int, datos: \App\Http\Resources\[Entidad]Resource[]}
      */
@@ -51,7 +51,7 @@ class ReparacionController extends Controller
 
 
     /**
-     * Mostrar un registro específico de [Entidad].
+     * Mostrar un registro específico de reparacion.
      *
      * Obtiene y devuelve los detalles de un registro mediante su identificador.
      *
@@ -79,7 +79,7 @@ class ReparacionController extends Controller
 
 
     /**
-     * Registrar un nuevo elemento en [Entidad].
+     * Registrar un nuevo elemento en Reparación.
      *
      * Valida los datos de entrada, crea el registro en la base de datos y devuelve el recurso formateado.
      *
@@ -91,11 +91,11 @@ class ReparacionController extends Controller
         $validados = $request->validate([
             'equipo_id'     => ['required', 'integer', 'exists:equipos,id'],
             'tecnico_id'    => ['required', 'integer', 'exists:tecnicos,id'],
-            'diagnostico'   => ['required', 'string', 'max:500'],
+            'problema'      => ['required', 'string', 'max:500'],
+            'diagnostico'   => ['nullable', 'string', 'max:500'],
             'estado'        => ['required', Rule::in(['Pendiente', 'En proceso', 'Completado', 'Entregado'])],
-            'costo_total'   => ['nullable', 'numeric', 'min:0'],
-            'fecha_ingreso' => ['nullable', 'date'],
-            'fecha_entrega' => ['nullable', 'date', 'after_or_equal:fecha_ingreso'],
+            'costo'         => ['nullable', 'numeric', 'min:0'],
+            'fecha_ingreso' => ['required', 'date'],
         ], [
             'equipo_id.exists'  => 'El equipo seleccionado no existe en el sistema.',
             'tecnico_id.exists' => 'El técnico seleccionado no existe en el sistema.',
@@ -114,7 +114,7 @@ class ReparacionController extends Controller
 
 
     /**
-     * Actualizar un registro existente en [Entidad].
+     * Actualizar un registro existente en reparacion.
      *
      * Modifica los datos de un registro específico y devuelve la entidad actualizada.
      *
@@ -159,7 +159,7 @@ class ReparacionController extends Controller
 
 
     /**
-     * Eliminar un registro de [Entidad].
+     * Eliminar un registro de reparacion.
      *
      * Elimina físicamente un registro del sistema mediante su identificador.
      *

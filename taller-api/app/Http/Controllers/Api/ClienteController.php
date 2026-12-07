@@ -16,9 +16,9 @@ class ClienteController extends Controller
 {
 
     /**
-     * Listar registros de [Entidad].
+     * Listar registros de Cliente.
      *
-     * Obtiene el listado de [entidad] registrados con soporte de búsqueda y límite de resultados.
+     * Obtiene el listado de cliente registrados con soporte de búsqueda y límite de resultados.
      *
      * @response array{estado: string, total: int, datos: \App\Http\Resources\[Entidad]Resource[]}
      */
@@ -53,7 +53,7 @@ class ClienteController extends Controller
 
 
     /**
-     * Mostrar un registro específico de [Entidad].
+     * Mostrar un registro específico de Cliente.
      *
      * Obtiene y devuelve los detalles de un registro mediante su identificador.
      *
@@ -81,7 +81,7 @@ class ClienteController extends Controller
 
 
     /**
-     * Registrar un nuevo elemento en [Entidad].
+     * Registrar un nuevo elemento en Cliente.
      *
      * Valida los datos de entrada, crea el registro en la base de datos y devuelve el recurso formateado.
      *
@@ -115,7 +115,7 @@ class ClienteController extends Controller
 
 
     /**
-     * Actualizar un registro existente en [Entidad].
+     * Actualizar un registro existente en cliente.
      *
      * Modifica los datos de un registro específico y devuelve la entidad actualizada.
      *
@@ -167,7 +167,7 @@ class ClienteController extends Controller
 
 
     /**
-     * Eliminar un registro de [Entidad].
+     * Eliminar un registro de cliente.
      *
      * Elimina físicamente un registro del sistema mediante su identificador.
      *

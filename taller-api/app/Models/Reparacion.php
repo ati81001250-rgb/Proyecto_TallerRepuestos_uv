@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Reparacion extends Model
 {
@@ -17,4 +18,14 @@ class Reparacion extends Model
         'costo',
         'fecha_ingreso',
     ];
+
+    public function equipo(): BelongsTo
+    {
+        return $this->belongsTo(Equipo::class, 'equipo_id');
+    }
+
+    public function tecnico(): BelongsTo
+    {
+        return $this->belongsTo(Tecnico::class, 'tecnico_id');
+    }
 }
