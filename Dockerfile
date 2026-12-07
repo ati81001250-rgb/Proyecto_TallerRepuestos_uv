@@ -22,12 +22,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # 4. Inyecta el ejecutable binario de Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
-# 5. Configura Apache apunta el DocumentRoot a public/ y habilita AllowOverride (.htaccess)
-ENV APACHE_DOCUMENT_ROOT=/var/www/html/smartlibrary-api/public
-RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/*.conf \
-    && sed -ri -e 's!/var/www/!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/apache2.conf /etc/apache2/conf-available/*.conf \
-    && sed -i '/<Directory \/var\/www\/>/,/<\/Directory>/ s/AllowOverride None/AllowOverride All/' /etc/apache2/apache2.conf
-
+# 5. Configura Apache apuntando DocumentRoot a taller-api/public y habilita .htaccess
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/taller-api/public
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-available/000-default.conf \
+    && printf "<Directory /var/www/html/taller-api/public>\n\tOptions Indexes FollowSymLinks\n\tAllowOverride All\n\tRequire all granted\n</Directory>\n" > /etc/apache2/conf-available/laravel.conf \
+    && a2enconf laravel
 
 # 6. Define el directorio de trabajo dentro del contenedor
-WORKDIR /var/www/html/smartlibrary-api
+WORKDIR /var/www/html/taller-api
